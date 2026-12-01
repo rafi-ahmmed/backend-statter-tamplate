@@ -1,0 +1,22 @@
+model User {
+  id            String       @id @default(uuid())
+  name          String
+  email         String       @unique
+  password      String?
+  role          UserRole     @default(PATIENT)
+  authProvider  AuthProvider @default(CREDENTIALS)
+  status        UserStatus   @default(ACTIVE)
+  googleId      String?      @unique
+  image         String?
+  imagePublicId String?
+  isVerified    Boolean      @default(false)
+  gender        Gender?
+
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([role])
+  @@index([status])
+  @@map("users")
+}
